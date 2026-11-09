@@ -57,7 +57,7 @@ function Swatches({ p, compact }: { p: Palette; compact?: boolean }) {
 }
 
 function Studio() {
-  const [id, setId] = useState(palettes[0].id);
+  const [id, setId] = useState(palettes[0]!.id);
   const [mode, setMode] = useState<"preview" | "compare">("preview");
   const [variant, setVariant] = useState<"A2" | "A3">("A3");
   const [accentVa, setAccentVa] = useState(true);
