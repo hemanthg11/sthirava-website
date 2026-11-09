@@ -60,8 +60,8 @@ function Studio() {
   const [id, setId] = useState(palettes[0]!.id);
   const [mode, setMode] = useState<"preview" | "compare">("preview");
   const [variant, setVariant] = useState<"A2" | "A3">("A3");
-  const [accentVa, setAccentVa] = useState(true);
-  const [divider, setDivider] = useState(false);
+  const [accentVa, setAccentVa] = useState(false);
+  const [divider, setDivider] = useState(true);
   const p = palettes.find((x) => x.id === id)!;
   const vars = paletteVars(p) as CSSProperties;
 

@@ -4,14 +4,11 @@ import { Lockup } from "./Logo";
 function Motif() {
   return (
     <svg viewBox="0 0 320 260" className="w-full max-w-sm" aria-hidden>
-      {[0, 1, 2].map((i) => {
-        const y = 70 + i * 60;
-        const fills = ["var(--b-primary)", "var(--b-soft)", "transparent"];
-        const strokes = ["var(--b-primary)", "var(--b-secondary)", "var(--b-ink)"];
-        return <path key={i} d={`M30 ${y} L160 ${y - 45} L290 ${y} L160 ${y + 45} Z`} fill={fills[i]} fillOpacity={i === 0 ? 0.92 : 1} stroke={strokes[i]} strokeWidth="2" />;
-      })}
-      <line x1="160" y1="25" x2="160" y2="235" stroke="var(--b-accent)" strokeWidth="2" strokeDasharray="3 6" />
-      <circle cx="160" cy="25" r="5" fill="var(--b-accent)" />
+      <rect x="20" y="20" width="280" height="220" rx="6" fill="var(--b-soft)" />
+      <path d="M110 60 H210 L250 105 H70 Z" fill="none" stroke="var(--b-primary)" strokeWidth="3" />
+      <rect x="70" y="128" width="180" height="22" rx="11" fill="var(--b-primary)" />
+      <rect x="70" y="170" width="180" height="22" rx="11" fill="var(--b-ink)" />
+      <line x1="40" y1="215" x2="280" y2="215" stroke="var(--b-accent)" strokeWidth="2" />
     </svg>
   );
 }

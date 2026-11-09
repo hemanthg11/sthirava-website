@@ -160,9 +160,9 @@
   letter-spacing: -0.02em;
 }
 @utility wordmark-a3 {
-  font-family: "Outfit", sans-serif;
+  font-family: "Saira", sans-serif;
   font-weight: 300;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
 }
 @utility tag-supplied {
   display: inline-block;

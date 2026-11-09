@@ -1,11 +1,11 @@
 /** Direction mockup of the A2/A3 three-layer stack — not an exact reproduction of source assets. */
 export function StackMark({ size = 40 }: { size?: number }) {
-  const layer = (y: number) => `M4 ${y} L24 ${y - 7} L44 ${y} L24 ${y + 7} Z`;
+  // Outlined flat-top trapezoid cap + two separate solid bars, all centred on x=24.
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" fill="none" aria-hidden>
-      <path d={layer(36)} stroke="var(--b-ink)" strokeWidth="2.2" strokeLinejoin="miter" />
-      <path d={layer(25)} stroke="var(--b-secondary)" strokeWidth="2.2" strokeLinejoin="miter" />
-      <path d={layer(14)} fill="var(--b-primary)" stroke="var(--b-primary)" strokeWidth="2.2" strokeLinejoin="miter" />
+      <path d="M15 9.5 H33 L41 18.5 H7 Z" stroke="var(--b-primary)" strokeWidth="2.4" strokeLinejoin="miter" />
+      <rect x="7" y="24" width="34" height="5.5" rx="2.75" fill="var(--b-primary)" />
+      <rect x="7" y="34" width="34" height="5.5" rx="2.75" fill="var(--b-ink)" />
     </svg>
   );
 }
