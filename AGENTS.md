@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep logo paint decisions in `src/lib/identity.ts` and share `StackLayers` between all lockups and the homepage illustration so geometry and the two-color rule cannot diverge.
+- Scope homepage appearance roles separately from immutable palette roles; inherit the selected typeface through the studio so comparisons remain fair.
