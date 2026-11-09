@@ -30,8 +30,16 @@
  */
 
 @theme inline {
-  --font-body: "IBM Plex Sans", system-ui, sans-serif;
-  --font-display: "Sora", "IBM Plex Sans", sans-serif;
+  --font-body: var(--studio-typeface, "Saira"), sans-serif;
+  --font-display: var(--studio-typeface, "Saira"), sans-serif;
+  --color-pv-canvas: var(--pv-canvas);
+  --color-pv-surface: var(--pv-surface);
+  --color-pv-text: var(--pv-text);
+  --color-pv-band: var(--pv-band);
+  --color-pv-on-band: var(--pv-on-band);
+  --color-pv-link: var(--pv-link);
+  --color-pv-on-brand: var(--pv-on-brand);
+  --color-pv-on-cta: var(--pv-on-cta);
   --color-b-primary: var(--b-primary);
   --color-b-secondary: var(--b-secondary);
   --color-b-accent: var(--b-accent);
@@ -84,6 +92,10 @@
 }
 
 :root {
+  --preview-dark-canvas: oklch(0.16 0.005 240);
+  --preview-dark-surface: oklch(0.21 0.005 240);
+  --preview-dark-band: oklch(0.12 0.005 240);
+  --preview-light-text: oklch(0.96 0.003 240);
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.129 0.042 264.695);
@@ -155,14 +167,24 @@
 }
 
 @utility wordmark-a2 {
-  font-family: "Sora", sans-serif;
+  font-family: var(--studio-typeface, "Saira"), sans-serif;
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
 }
 @utility wordmark-a3 {
-  font-family: "Saira", sans-serif;
+  font-family: var(--studio-typeface, "Saira"), sans-serif;
   font-weight: 300;
-  letter-spacing: 0.02em;
+  letter-spacing: 0;
+}
+.logo-lockup { color: var(--logo-main, var(--b-ink)); }
+.logo-accent { color: var(--logo-accent, var(--b-va)); }
+.logo-divider { background: var(--logo-main, var(--b-ink)); }
+.logo-reverse { --logo-main: var(--preview-light-text); }
+.homepage-preview { --logo-main: var(--pv-text); }
+@media (max-width: 420px) {
+  .logo-lockup .text-5xl { font-size: 2.5rem; }
+  .homepage-preview nav { gap: 0.75rem; }
+  .homepage-preview nav > a:last-child { max-width: 8.5rem; text-align: center; }
 }
 @utility tag-supplied {
   display: inline-block;
