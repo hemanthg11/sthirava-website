@@ -11,6 +11,8 @@ describe("user-supplied palettes keep exact hex values", () => {
   it("blue/sage/stone", () => expect(hexes("blue-sage-stone")).toEqual(["#1E4D7F", "#8AA37E", "#D9D6C9"]));
   it("teal/red-orange", () => expect(hexes("teal-redorange")).toEqual(["#0F7192", "#E93211"]));
   it("muted blue/coral", () => expect(hexes("mutedblue-coral")).toEqual(["#4D89A5", "#F4623D"]));
+  it("eight palettes total", () => expect(palettes.length).toBe(8));
+  it("petrol proposal", () => expect(palettes.find((p) => p.id === "petrol-copper")!.swatches.map((s) => s.hex)).toEqual(["#1F5A63", "#7FA39A", "#F3EEE4", "#A8643A", "#13262B", "#FBF9F5"]));
   it("new palettes are labelled proposals", () =>
-    expect(palettes.filter((p) => p.origin === "proposal").length).toBeLessThanOrEqual(3));
+    expect(palettes.filter((p) => p.origin === "proposal").length).toBe(1));
 });

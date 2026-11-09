@@ -34,7 +34,7 @@ export const palettes: Palette[] = [
     id: "blue-grey",
     name: "Blue · Light blue · Grey",
     origin: "supplied",
-    note: "Canvas added as UI background only. Orange is an optional shared CTA accent.",
+    note: "Canvas added as UI background only. Orange is listed only as an optional shared accent and is not applied in the preview.",
     swatches: [
       { role: "Primary", name: "Deep blue", hex: "#1E4D7F" },
       { role: "Secondary", name: "Light blue", hex: "#6A8DB8" },
@@ -42,7 +42,7 @@ export const palettes: Palette[] = [
       { role: "Canvas (UI role)", name: "Cool white", hex: "#F7F8FA", added: true },
       { role: "Accent (optional)", name: "Shared orange", hex: "#E97811", added: true, optional: true },
     ],
-    primary: "#1E4D7F", secondary: "#6A8DB8", accent: "#E97811", ink: "#1E4D7F", soft: "#E5E4E2", canvas: "#F7F8FA",
+    primary: "#1E4D7F", secondary: "#6A8DB8", accent: "#6A8DB8", ink: "#1E4D7F", soft: "#E5E4E2", canvas: "#F7F8FA",
   },
   {
     id: "blue-sand",
@@ -126,38 +126,9 @@ export const palettes: Palette[] = [
     ],
     primary: "#1F5A63", secondary: "#7FA39A", accent: "#A8643A", ink: "#13262B", soft: "#F3EEE4", canvas: "#FBF9F5",
   },
-  {
-    id: "ink-mineral",
-    name: "Ink navy · Mineral teal · Sage",
-    origin: "proposal",
-    note: "NEW proposal — archival, evidence-led, quiet.",
-    swatches: [
-      { role: "Primary", name: "Mineral teal", hex: "#2F6F73" },
-      { role: "Secondary", name: "Ink navy", hex: "#16233A" },
-      { role: "Accent", name: "Soft sage", hex: "#A9B8A4" },
-      { role: "Surface", name: "Parchment", hex: "#F1ECE1" },
-      { role: "Canvas", name: "Paper", hex: "#FAF8F3" },
-    ],
-    primary: "#2F6F73", secondary: "#2F6F73", accent: "#A9B8A4", ink: "#16233A", soft: "#F1ECE1", canvas: "#FAF8F3",
-  },
-  {
-    id: "slate-clay",
-    name: "Blue slate · Sea-glass · Clay",
-    origin: "proposal",
-    note: "NEW proposal — calm slate with an earthy clay signal.",
-    swatches: [
-      { role: "Primary", name: "Blue slate", hex: "#3E5468" },
-      { role: "Secondary", name: "Sea-glass", hex: "#8FB3AE" },
-      { role: "Accent", name: "Clay", hex: "#B5603F" },
-      { role: "Ink", name: "Slate ink", hex: "#1E2A35" },
-      { role: "Surface", name: "Linen", hex: "#ECEAE4" },
-      { role: "Canvas", name: "Chalk", hex: "#F7F6F3" },
-    ],
-    primary: "#3E5468", secondary: "#8FB3AE", accent: "#B5603F", ink: "#1E2A35", soft: "#ECEAE4", canvas: "#F7F6F3",
-  },
 ];
 
-export const shortlist = ["petrol-copper", "blue-stone", "teal-slate-orange"];
+export const shortlist = ["blue-stone", "petrol-copper", "teal-slate-orange"];
 
 function lum(hex: string) {
   const n = hex.replace("#", "");
