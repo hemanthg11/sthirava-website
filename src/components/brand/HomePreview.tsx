@@ -51,11 +51,11 @@ const Eyebrow = ({ children }: { children: string }) => (
   </p>
 );
 
-export function HomePreview({ variant, accentVa, divider, accentMonogram = false, placement = "bottom", palette, dark = false }: { variant: "A2" | "A3"; accentVa: boolean; divider: boolean; palette: Palette; dark?: boolean } & MonogramOptions) {
+export function HomePreview({ variant, accentVa, divider, accentMonogram = false, placement = "bottom", palette, dark = false, vaColor }: { variant: "A2" | "A3"; accentVa: boolean; divider: boolean; palette: Palette; dark?: boolean; vaColor?: string } & MonogramOptions) {
   return (
     <div data-appearance={dark ? "dark" : "light"} style={previewVars(palette, dark) as CSSProperties} className="homepage-preview bg-pv-canvas font-body text-pv-text">
       <nav className="flex items-center justify-between gap-6 border-b border-pv-text/10 px-6 py-4 md:px-12">
-        <a href="#pv-top"><Lockup variant={variant} accentVa={accentVa} divider={divider} size="sm" accentMonogram={accentMonogram} placement={placement} /></a>
+        <a href="#pv-top"><Lockup variant={variant} accentVa={accentVa} divider={divider} size="sm" accentMonogram={accentMonogram} placement={placement} vaColor={vaColor} /></a>
         <div className="hidden gap-8 text-sm text-pv-text/75 lg:flex">
           {["Platform", "Use cases", "Methodology", "Resources"].map((l) => (
             <a key={l} href={`#pv-${l.toLowerCase().replace(" ", "")}`} className="hover:text-pv-text">{l}</a>
