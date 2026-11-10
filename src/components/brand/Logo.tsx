@@ -36,7 +36,7 @@ export function Lockup({
   divider: boolean;
   size?: "sm" | "md" | "lg";
   /** Logo second color; shared by "va" and the optional monogram accent so the logo stays two-color. */
-  vaColor?: string;
+  vaColor?: string | undefined;
 } & MonogramOptions) {
   const mark = size === "lg" ? 64 : size === "sm" ? 26 : 40;
   const text = size === "lg" ? "text-5xl" : size === "sm" ? "text-xl" : "text-3xl";

@@ -88,7 +88,7 @@ function Studio() {
   const [logoTypeface, setLogoTypeface] = useState<Typeface>("Saira");
   const [siteTypeface, setSiteTypeface] = useState<Typeface>("Saira");
   const [vaAccent, setVaAccent] = useState<VaAccentId>("coral");
-  const vaColor = vaAccentChoices.find((c) => c.id === vaAccent)?.hex;
+  const vaColor: string = (vaAccentChoices.find((c) => c.id === vaAccent) ?? vaAccentChoices[0]).hex;
   const [dark, setDark] = useState(false);
   const p = activePalettes.find((x) => x.id === id) ?? activePalettes[0];
   if (!p) return null;
