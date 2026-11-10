@@ -44,7 +44,7 @@ function FontSelect({ label, value, onChange }: { label: string; value: Typeface
       <label className="flex flex-wrap items-center gap-3">
         {label}
         <Select value={value} onValueChange={(v) => { const family = typefaces.find((f) => f === v); if (family) onChange(family); }}>
-          <SelectTrigger aria-label={label} className="w-72"><SelectValue /></SelectTrigger>
+          <SelectTrigger aria-label={label} className="w-80 max-w-full"><SelectValue /></SelectTrigger>
           <SelectContent>{typefaces.map((f) => <SelectItem key={f} value={f}>{f === "Saira" ? "Saira (recommended default)" : fontInfo[f].label}</SelectItem>)}</SelectContent>
         </Select>
       </label>
