@@ -130,6 +130,10 @@ export const palettes: Palette[] = [
 
 export const shortlist = ["blue-stone", "petrol-copper", "teal-slate-orange"];
 
+/** The user's shortlisted scheme; the other palettes stay on file but are not offered in the studio. */
+export const activePaletteId = "mutedblue-coral";
+export const activePalettes = palettes.filter((p) => p.id === activePaletteId);
+
 function lum(hex: string) {
   const n = hex.replace("#", "");
   const c = [0, 2, 4].map((i) => {
