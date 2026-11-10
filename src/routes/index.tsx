@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type CSSProperties } from "react";
-import { LayoutGrid, Monitor, Info, Star } from "lucide-react";
-import { palettes, paletteVars, shortlist, type Palette } from "@/lib/palettes";
+import { LayoutGrid, Monitor, Info, Star, Type } from "lucide-react";
+import { activePaletteId, activePalettes, paletteVars, type Palette } from "@/lib/palettes";
 import { Lockup } from "@/components/brand/Logo";
 import { HomePreview } from "@/components/brand/HomePreview";
-import { typefaces, type Typeface, type AccentPlacement } from "@/lib/identity";
+import { typefaces, fontInfo, fileRequiredNote, typefaceVars, vaAccentChoices, type Typeface, type AccentPlacement, type VaAccentId } from "@/lib/identity";
 import { Button } from "@/components/ui/button";
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select";
 
@@ -37,6 +37,24 @@ function Toggle({ label, on, set }: { label: string; on: boolean; set: (v: boole
   );
 }
 
+function FontSelect({ label, value, onChange }: { label: string; value: Typeface; onChange: (f: Typeface) => void }) {
+  const info = fontInfo[value];
+  return (
+    <div className="flex flex-col gap-1 text-sm">
+      <label className="flex flex-wrap items-center gap-3">
+        {label}
+        <Select value={value} onValueChange={(v) => { const family = typefaces.find((f) => f === v); if (family) onChange(family); }}>
+          <SelectTrigger aria-label={label} className="w-72"><SelectValue /></SelectTrigger>
+          <SelectContent>{typefaces.map((f) => <SelectItem key={f} value={f}>{f === "Saira" ? "Saira (recommended default)" : fontInfo[f].label}</SelectItem>)}</SelectContent>
+        </Select>
+      </label>
+      <p className="text-xs text-muted-foreground" data-testid={`${label}-status`}>
+        {info.loaded ? `Rendering ${info.displayed} (Google Fonts)` : `${fileRequiredNote} — showing fallback: ${info.displayed}`}
+      </p>
+    </div>
+  );
+}
+
 function Swatches({ p, compact }: { p: Palette; compact?: boolean }) {
   return (
     <div className={compact ? "flex h-8 overflow-hidden rounded-md border" : "grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"}>
@@ -60,21 +78,24 @@ function Swatches({ p, compact }: { p: Palette; compact?: boolean }) {
 }
 
 function Studio() {
-  const [id, setId] = useState(palettes[0]?.id ?? "teal-slate-orange");
+  const [id, setId] = useState(activePaletteId);
   const [mode, setMode] = useState<"preview" | "compare">("preview");
   const [variant, setVariant] = useState<"A2" | "A3">("A3");
   const [accentVa, setAccentVa] = useState(false);
   const [divider, setDivider] = useState(true);
   const [accentMonogram, setAccentMonogram] = useState(false);
   const [placement, setPlacement] = useState<AccentPlacement>("bottom");
-  const [typeface, setTypeface] = useState<Typeface>("Saira");
+  const [logoTypeface, setLogoTypeface] = useState<Typeface>("Saira");
+  const [siteTypeface, setSiteTypeface] = useState<Typeface>("Saira");
+  const [vaAccent, setVaAccent] = useState<VaAccentId>("coral");
+  const vaColor = vaAccentChoices.find((c) => c.id === vaAccent)?.hex;
   const [dark, setDark] = useState(false);
-  const p = palettes.find((x) => x.id === id) ?? palettes[0];
+  const p = activePalettes.find((x) => x.id === id) ?? activePalettes[0];
   if (!p) return null;
   const vars = paletteVars(p) as CSSProperties;
 
   return (
-    <div style={{ "--studio-typeface": `"${typeface}"` } as CSSProperties} className="min-h-screen bg-background font-body">
+    <div style={typefaceVars(logoTypeface, siteTypeface) as CSSProperties} className="min-h-screen bg-background font-body">
       <header className="border-b bg-card">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-6 md:flex-row md:items-end md:justify-between">
           <div>
@@ -102,20 +123,24 @@ function Studio() {
             </div>
           </div>
           <div className="mb-4 flex flex-wrap items-center gap-4">
-            <label className="flex flex-wrap items-center gap-3 text-sm">
-              Typeface (logo + website)
-              <Select value={typeface} onValueChange={(value) => { const family = typefaces.find((f) => f === value); if (family) setTypeface(family); }}>
-                <SelectTrigger aria-label="Typeface (logo + website)" className="w-52"><SelectValue /></SelectTrigger>
-                <SelectContent>{typefaces.map((f) => <SelectItem key={f} value={f}>{f === "Saira" ? "Saira (recommended default)" : f}</SelectItem>)}</SelectContent>
-              </Select>
-            </label>
+            <FontSelect label="Logo wordmark typeface" value={logoTypeface} onChange={setLogoTypeface} />
+            <FontSelect label="Website typeface" value={siteTypeface} onChange={setSiteTypeface} />
+            <div role="group" aria-label="“va” accent color" className="flex flex-wrap items-center gap-2 text-sm">
+              <span>“va” accent color</span>
+              <div className="flex gap-1 rounded-lg border bg-muted p-1">
+                {vaAccentChoices.map((c) => <Button key={c.id} size="sm" variant="ghost" aria-pressed={vaAccent === c.id} onClick={() => setVaAccent(c.id)} className={vaAccent === c.id ? "bg-card shadow-sm" : "text-muted-foreground"}><span className="h-3 w-3 rounded-full border" style={{ background: c.hex }} />{c.name} ({c.hex})</Button>)}
+              </div>
+              {!accentVa && <span className="text-xs text-muted-foreground">Turn on “Accent on va” to apply.</span>}
+            </div>
             {accentMonogram && <div role="group" aria-label="Monogram accent placement" className="flex flex-wrap gap-1 rounded-lg border bg-muted p-1">
               {([["top", "Top quadrilateral"], ["bottom", "Bottom bar"]] as const).map(([value, label]) => <Button key={value} size="sm" variant="ghost" aria-pressed={placement === value} onClick={() => setPlacement(value)} className={placement === value ? "bg-card shadow-sm" : "text-muted-foreground"}>{label}</Button>)}
             </div>}
             <p className="text-xs text-muted-foreground">2 logo colors maximum</p>
+            {accentVa && accentMonogram && <p className="text-xs text-muted-foreground">The monogram accent shares the “va” color to stay within 2 logo colors.</p>}
+            <p className="text-xs text-muted-foreground">Six monogram variants: waiting for the reference sheet.</p>
           </div>
           <div className="flex gap-2 overflow-x-auto pb-2">
-            {palettes.map((x) => (
+            {activePalettes.map((x) => (
               <Button variant="ghost" key={x.id} onClick={() => setId(x.id)} className={`block h-auto min-w-[170px] whitespace-normal rounded-lg border bg-card p-2.5 text-left transition ${x.id === id ? "ring-2 ring-primary" : "hover:border-foreground/30"}`}>
                 <Swatches p={x} compact />
                 <p className="mt-2 text-xs font-medium leading-tight">{x.name}</p>
@@ -127,11 +152,11 @@ function Studio() {
 
         {mode === "compare" ? (
           <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {palettes.map((x) => (
+            {activePalettes.map((x) => (
               <div key={x.id} style={paletteVars(x) as CSSProperties} className="overflow-hidden rounded-xl border bg-card shadow-sm">
                 <div className="space-y-4 bg-b-canvas p-5">
-                  <Lockup variant="A2" accentVa={accentVa} divider={divider} accentMonogram={accentMonogram} placement={placement} size="sm" />
-                  <Lockup variant="A3" accentVa={accentVa} divider={divider} accentMonogram={accentMonogram} placement={placement} size="sm" />
+                  <Lockup variant="A2" accentVa={accentVa} divider={divider} accentMonogram={accentMonogram} placement={placement} vaColor={vaColor} size="sm" />
+                  <Lockup variant="A3" accentVa={accentVa} divider={divider} accentMonogram={accentMonogram} placement={placement} vaColor={vaColor} size="sm" />
                 </div>
                 <div className="flex h-10"><div className="flex-[3] bg-b-ink" /><div className="flex-[3] bg-b-primary" /><div className="flex-[2] bg-b-secondary" /><div className="flex-1 bg-b-accent" /><div className="flex-[2] bg-b-soft" /></div>
                 <div className="space-y-3 p-4">
@@ -156,10 +181,10 @@ function Studio() {
                   <div className="flex items-center justify-between border-b px-5 py-3 text-sm">
                     <span className="font-medium">{v} — {v === "A2" ? "heavier, balanced wordmark" : "thinner, contemporary wordmark"}</span>
                   </div>
-                  <div className="flex min-h-40 items-center justify-center bg-b-canvas p-8"><Lockup variant={v} accentVa={accentVa} divider={divider} accentMonogram={accentMonogram} placement={placement} size="lg" /></div>
+                  <div className="flex min-h-40 items-center justify-center bg-b-canvas p-8"><Lockup variant={v} accentVa={accentVa} divider={divider} accentMonogram={accentMonogram} placement={placement} vaColor={vaColor} size="lg" /></div>
                   <div className="grid grid-cols-2">
-                    <div className="flex items-center justify-center bg-b-soft p-5"><Lockup variant={v} accentVa={accentVa} divider={divider} accentMonogram={accentMonogram} placement={placement} size="sm" /></div>
-                    <div className="flex items-center justify-center bg-b-ink p-5"><div className="logo-reverse"><Lockup variant={v} accentVa={accentVa} divider={divider} accentMonogram={accentMonogram} placement={placement} size="sm" /></div></div>
+                    <div className="flex items-center justify-center bg-b-soft p-5"><Lockup variant={v} accentVa={accentVa} divider={divider} accentMonogram={accentMonogram} placement={placement} vaColor={vaColor} size="sm" /></div>
+                    <div className="flex items-center justify-center bg-b-ink p-5"><div className="logo-reverse"><Lockup variant={v} accentVa={accentVa} divider={divider} accentMonogram={accentMonogram} placement={placement} vaColor={vaColor} size="sm" /></div></div>
                   </div>
                 </div>
               ))}
@@ -181,7 +206,7 @@ function Studio() {
               </div>
               </div>
               <div className="overflow-hidden rounded-xl border shadow-lg">
-                <HomePreview variant={variant} accentVa={accentVa} divider={divider} accentMonogram={accentMonogram} placement={placement} palette={p} dark={dark} />
+                <HomePreview variant={variant} accentVa={accentVa} divider={divider} accentMonogram={accentMonogram} placement={placement} palette={p} dark={dark} vaColor={vaColor} />
               </div>
             </section>
           </div>
@@ -199,15 +224,13 @@ function Studio() {
             </ul>
           </div>
           <div className="rounded-xl border bg-card p-6">
-            <h2 className="flex items-center gap-2 font-semibold"><Star className="h-4 w-4 text-muted-foreground" />Suggested shortlist</h2>
-            <p className="mt-1 text-xs text-muted-foreground">Recommendations for discussion — not a decision.</p>
+            <h2 className="flex items-center gap-2 font-semibold"><Star className="h-4 w-4 text-muted-foreground" />Shortlisted scheme</h2>
+            <p className="mt-1 text-xs text-muted-foreground">Your shortlisted scheme — the only one active in this studio.</p>
             <ol className="mt-4 space-y-2">
-              {shortlist.map((sid, i) => {
-                const x = palettes.find((q) => q.id === sid);
-                if (!x) return null;
+              {activePalettes.map((x, i) => {
                 return (
-                  <li key={sid}>
-                    <Button variant="ghost" onClick={() => { setId(sid); setMode("preview"); }} className="flex h-auto w-full flex-wrap items-center justify-start gap-3 whitespace-normal rounded-lg border p-2.5 text-left text-sm hover:bg-muted">
+                  <li key={x.id}>
+                    <Button variant="ghost" onClick={() => { setId(x.id); setMode("preview"); }} className="flex h-auto w-full flex-wrap items-center justify-start gap-3 whitespace-normal rounded-lg border p-2.5 text-left text-sm hover:bg-muted">
                       <span className="text-muted-foreground">{i + 1}</span>
                       <div className="w-24"><Swatches p={x} compact /></div>
                       <span className="flex-1 font-medium">{x.name}</span>
@@ -217,6 +240,27 @@ function Studio() {
                 );
               })}
             </ol>
+          </div>
+        </section>
+
+        <section className="rounded-xl border bg-card p-6">
+          <h2 className="flex items-center gap-2 font-semibold"><Type className="h-4 w-4 text-muted-foreground" />Font availability & fallback</h2>
+          <p className="mt-1 text-xs text-muted-foreground">Licence notes are a practical summary, not legal advice — confirm terms with each foundry before public use.</p>
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            {typefaces.map((f) => {
+              const info = fontInfo[f];
+              return (
+                <div key={f} className="rounded-lg border p-4 text-sm">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="font-medium">{info.label}</p>
+                    <span className={info.loaded ? "tag-supplied" : "tag-proposal"}>{info.loaded ? "Loaded from Google Fonts" : "Fallback in preview"}</span>
+                  </div>
+                  <p className="mt-2 text-muted-foreground">{info.licence}</p>
+                  <p className="mt-2 text-muted-foreground"><b className="text-foreground">Backup:</b> {info.backup}</p>
+                  {!info.loaded && <p className="mt-2 text-xs text-muted-foreground">{fileRequiredNote}. Currently displayed with <b className="text-foreground">{info.displayed}</b>.</p>}
+                </div>
+              );
+            })}
           </div>
         </section>
       </main>
