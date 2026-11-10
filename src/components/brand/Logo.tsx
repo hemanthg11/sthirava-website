@@ -1,3 +1,4 @@
+import { type CSSProperties } from "react";
 import { logoColors, type AccentPlacement } from "@/lib/identity";
 
 export type MonogramOptions = { accentMonogram?: boolean; placement?: AccentPlacement };
@@ -28,16 +29,19 @@ export function Lockup({
   accentMonogram = false,
   placement = "bottom",
   size = "md",
+  vaColor,
 }: {
   variant: "A2" | "A3";
   accentVa: boolean;
   divider: boolean;
   size?: "sm" | "md" | "lg";
+  /** Logo second color; shared by "va" and the optional monogram accent so the logo stays two-color. */
+  vaColor?: string | undefined;
 } & MonogramOptions) {
   const mark = size === "lg" ? 64 : size === "sm" ? 26 : 40;
   const text = size === "lg" ? "text-5xl" : size === "sm" ? "text-xl" : "text-3xl";
   return (
-    <div className="logo-lockup flex max-w-full items-center gap-3">
+    <div className="logo-lockup flex max-w-full items-center gap-3" style={vaColor ? ({ "--logo-accent": vaColor } as CSSProperties) : undefined}>
       <StackMark size={mark} accentMonogram={accentMonogram} placement={placement} />
       {divider && <span className="logo-divider h-[0.9em] w-px shrink-0" style={{ fontSize: mark }} />}
       <span className={`${variant === "A2" ? "wordmark-a2" : "wordmark-a3"} ${text} leading-none`}>

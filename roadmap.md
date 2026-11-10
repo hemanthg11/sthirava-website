@@ -1,5 +1,6 @@
 # Requested refinements
-- [ ] Shared angled monogram and two-color identity with accent controls.
-- [ ] Four global typefaces with A2/A3 weights.
-- [ ] Homepage-only light/dark appearance.
-- [ ] Preserve palettes and verify desktop/mobile controls and logo rules.
+- [x] Only the Muted blue · Coral scheme active in the studio.
+- [x] Separate logo wordmark and website typefaces: Saira, Blinker, Neo Tech, Panton.
+- [x] Font availability & fallback panel; honest fallback for Neo Tech and Panton.
+- [x] “va” accent color choice (Coral / Muted Blue).
+- [ ] Six monogram variants — blocked: waiting for the user's reference sheet.

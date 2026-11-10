@@ -30,4 +30,5 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Keep logo paint decisions in `src/lib/identity.ts` and share `StackLayers` between all lockups and the homepage illustration so geometry and the two-color rule cannot diverge.
-- Scope homepage appearance roles separately from immutable palette roles; inherit the selected typeface through the studio so comparisons remain fair.
+- Scope homepage appearance roles separately from immutable palette roles; resolve logo wordmark and website text through separate typeface variables from `fontInfo` so neither selector affects the other and unlicensed fonts render only their declared fallback.
+- Keep every palette in `palettes.ts`; the studio offers only `activePalettes` so hidden schemes stay recoverable.
