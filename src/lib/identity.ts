@@ -63,7 +63,6 @@ export const vaAccentChoices = [
   { id: "muted-blue", name: "Muted Blue", hex: "#4D89A5" },
 ] as const;
 export type VaAccentId = (typeof vaAccentChoices)[number]["id"];
-export type AccentPlacement = "top" | "bottom";
 export const logoWeights = { A2: 600, A3: 300 } as const;
 
 /** Appearance roles never mutate a palette's brand colors or logo accent. */
@@ -80,14 +79,30 @@ export function previewVars(p: Palette, dark: boolean): Record<string, string> {
   };
 }
 
-/** Every painted part of the identity resolves through these two colors only. */
-export function logoColors(main: string, accent: string, accentVa: boolean, accentMonogram: boolean, placement: AccentPlacement) {
-  return {
-    top: accentMonogram && placement === "top" ? accent : main,
-    middle: main,
-    bottom: accentMonogram && placement === "bottom" ? accent : main,
-    wordmark: main,
-    va: accentVa ? accent : main,
-    divider: main,
-  };
+/** Monogram layer colors, fixed to the shortlisted scheme. */
+export const monogramColors = { blue: "#4D89A5", coral: "#F4623D", ink: "#1B3442" } as const;
+export type MonogramColor = keyof typeof monogramColors;
+export const monogramColorNames: Record<MonogramColor, string> = { blue: "Muted Blue", coral: "Coral", ink: "Harbour Ink" };
+
+/** The six reference variants, colors listed top to bottom. */
+export const monogramVariants = [
+  { id: 1, order: ["blue", "coral", "ink"] },
+  { id: 2, order: ["blue", "ink", "coral"] },
+  { id: 3, order: ["coral", "blue", "ink"] },
+  { id: 4, order: ["coral", "ink", "blue"] },
+  { id: 5, order: ["ink", "blue", "coral"] },
+  { id: 6, order: ["ink", "coral", "blue"] },
+] as const satisfies readonly { id: number; order: readonly [MonogramColor, MonogramColor, MonogramColor] }[];
+export type MonogramVariantId = (typeof monogramVariants)[number]["id"];
+
+/** Top-to-bottom layer paint. `ink` lets reversed surfaces swap Harbour Ink for the light logo color so the layer stays visible. */
+export function monogramLayers(id: MonogramVariantId, ink: string = monogramColors.ink): [string, string, string] {
+  const variant = monogramVariants.find((v) => v.id === id) ?? monogramVariants[0];
+  const paint = (c: MonogramColor) => (c === "ink" ? ink : monogramColors[c]);
+  return [paint(variant.order[0]), paint(variant.order[1]), paint(variant.order[2])];
+}
+
+/** Wordmark paint: base color everywhere, the chosen accent only on "va". */
+export function logoColors(main: string, accent: string, accentVa: boolean) {
+  return { wordmark: main, va: accentVa ? accent : main, divider: main };
 }
