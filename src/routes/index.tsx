@@ -191,7 +191,7 @@ function Studio() {
                   <div className="flex min-h-40 items-center justify-center bg-b-canvas p-8"><Lockup variant={v} accentVa={accentVa} divider={divider} monogram={monogram} vaColor={vaColor} size="lg" /></div>
                   <div className="grid grid-cols-2">
                     <div className="flex items-center justify-center bg-b-soft p-5"><Lockup variant={v} accentVa={accentVa} divider={divider} monogram={monogram} vaColor={vaColor} size="sm" /></div>
-                    <div className="flex items-center justify-center bg-b-ink p-5"><div className="logo-reverse"><Lockup variant={v} accentVa={accentVa} divider={divider} monogram={monogram} vaColor={vaColor} size="sm" /></div></div>
+                    <div className="flex items-center justify-center bg-b-ink p-5"><Lockup variant={v} accentVa={accentVa} divider={divider} monogram={monogram} vaColor={vaColor} size="sm" backing /></div>
                   </div>
                 </div>
               ))}

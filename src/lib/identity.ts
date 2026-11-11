@@ -95,12 +95,15 @@ export const monogramVariants = [
 ] as const satisfies readonly { id: number; order: readonly [MonogramColor, MonogramColor, MonogramColor] }[];
 export type MonogramVariantId = (typeof monogramVariants)[number]["id"];
 
-/** Top-to-bottom layer paint. `ink` lets reversed surfaces swap Harbour Ink for the light logo color so the layer stays visible. */
-export function monogramLayers(id: MonogramVariantId, ink: string = monogramColors.ink): [string, string, string] {
+/** Top-to-bottom layer paint. Never recolored on any surface; dark surfaces get `logoBacking` instead. */
+export function monogramLayers(id: MonogramVariantId): [string, string, string] {
   const variant = monogramVariants.find((v) => v.id === id) ?? monogramVariants[0];
-  const paint = (c: MonogramColor) => (c === "ink" ? ink : monogramColors[c]);
+  const paint = (c: MonogramColor) => monogramColors[c];
   return [paint(variant.order[0]), paint(variant.order[1]), paint(variant.order[2])];
 }
+
+/** Blue Mist panel placed behind the full lockup on dark surfaces so the exact logo colors stay legible. */
+export const logoBacking = "#EEF3F6";
 
 /** Wordmark paint: base color everywhere, the chosen accent only on "va". */
 export function logoColors(main: string, accent: string, accentVa: boolean) {

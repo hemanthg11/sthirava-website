@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fontInfo, logoColors, monogramColors, monogramLayers, monogramVariants, logoWeights, previewVars, typefaceVars, typefaces, vaAccentChoices } from "./identity";
+import { fontInfo, logoBacking, logoColors, monogramColors, monogramLayers, monogramVariants, logoWeights, previewVars, typefaceVars, typefaces, vaAccentChoices } from "./identity";
 import { activePalettes, palettes } from "./palettes";
 
 describe("identity rules", () => {
@@ -13,8 +13,10 @@ describe("identity rules", () => {
     const p = activePalettes[0]!;
     expect(monogramColors).toEqual({ blue: p.primary, coral: p.accent, ink: p.ink });
   });
-  it("swaps only the Harbour Ink layer on reversed surfaces", () => {
-    expect(monogramLayers(5, "#F2F4F5")).toEqual(["#F2F4F5", "#4D89A5", "#F4623D"]);
+  it("never recolors layers and backs dark-surface logos with Blue Mist", () => {
+    expect(monogramLayers(5)).toEqual(["#1B3442", "#4D89A5", "#F4623D"]);
+    expect(monogramLayers.length).toBe(1);
+    expect(logoBacking).toBe("#EEF3F6");
   });
   it("keeps the wordmark Harbour Ink and applies the accent only to va", () => {
     for (const accent of vaAccentChoices.map((c) => c.hex)) {
