@@ -74,7 +74,7 @@ export function HomePreview({ variant, accentVa, divider, monogram = 1, palette,
             <a href="#pv-cta" className="rounded-md border border-pv-text/25 px-5 py-3 text-sm font-medium">Talk to our team</a>
           </div>
         </div>
-        <div className="flex justify-center"><Motif monogram={monogram} /></div>
+        <div className="flex justify-center"><Motif monogram={monogram} dark={dark} /></div>
       </section>
 
       <section className="grid border-y border-pv-text/10 bg-pv-surface md:grid-cols-3">
