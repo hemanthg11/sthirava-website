@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState, type CSSProperties } from "react";
 import { LayoutGrid, Monitor, Info, Star, Type } from "lucide-react";
 import { activePaletteId, activePalettes, paletteVars, type Palette } from "@/lib/palettes";
-import { Lockup } from "@/components/brand/Logo";
+import { Lockup, StackMark } from "@/components/brand/Logo";
 import { HomePreview } from "@/components/brand/HomePreview";
-import { typefaces, fontInfo, fileRequiredNote, typefaceVars, vaAccentChoices, type Typeface, type AccentPlacement, type VaAccentId } from "@/lib/identity";
+import { typefaces, fontInfo, fileRequiredNote, typefaceVars, vaAccentChoices, monogramVariants, monogramColors, monogramColorNames, type Typeface, type VaAccentId, type MonogramVariantId } from "@/lib/identity";
 import { Button } from "@/components/ui/button";
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select";
 
@@ -83,8 +83,7 @@ function Studio() {
   const [variant, setVariant] = useState<"A2" | "A3">("A3");
   const [accentVa, setAccentVa] = useState(false);
   const [divider, setDivider] = useState(true);
-  const [accentMonogram, setAccentMonogram] = useState(false);
-  const [placement, setPlacement] = useState<AccentPlacement>("bottom");
+  const [monogram, setMonogram] = useState<MonogramVariantId>(1);
   const [logoTypeface, setLogoTypeface] = useState<Typeface>("Saira");
   const [siteTypeface, setSiteTypeface] = useState<Typeface>("Saira");
   const [vaAccent, setVaAccent] = useState<VaAccentId>("coral");
@@ -118,7 +117,6 @@ function Studio() {
             <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Palettes</h2>
             <div className="flex flex-wrap items-center gap-5">
               <Toggle label="Accent on “va”" on={accentVa} set={setAccentVa} />
-              <Toggle label="Accent on monogram" on={accentMonogram} set={setAccentMonogram} />
               <Toggle label="Divider (optional)" on={divider} set={setDivider} />
             </div>
           </div>
@@ -132,12 +130,21 @@ function Studio() {
               </div>
               {!accentVa && <span className="text-xs text-muted-foreground">Turn on “Accent on va” to apply.</span>}
             </div>
-            {accentMonogram && <div role="group" aria-label="Monogram accent placement" className="flex flex-wrap gap-1 rounded-lg border bg-muted p-1">
-              {([["top", "Top quadrilateral"], ["bottom", "Bottom bar"]] as const).map(([value, label]) => <Button key={value} size="sm" variant="ghost" aria-pressed={placement === value} onClick={() => setPlacement(value)} className={placement === value ? "bg-card shadow-sm" : "text-muted-foreground"}>{label}</Button>)}
-            </div>}
-            <p className="text-xs text-muted-foreground">2 logo colors maximum</p>
-            {accentVa && accentMonogram && <p className="text-xs text-muted-foreground">The monogram accent shares the “va” color to stay within 2 logo colors.</p>}
-            <p className="text-xs text-muted-foreground">Six monogram variants: waiting for the reference sheet.</p>
+          </div>
+          <div role="group" aria-label="Monogram variant" className="mb-4">
+            <p className="mb-2 text-sm">Monogram variant</p>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+              {monogramVariants.map((m) => (
+                <Button variant="ghost" key={m.id} aria-pressed={monogram === m.id} onClick={() => setMonogram(m.id)} className={`flex h-auto flex-col items-center gap-2 whitespace-normal rounded-lg border bg-card p-3 text-center ${monogram === m.id ? "ring-2 ring-primary" : "hover:border-foreground/30"}`}>
+                  <StackMark size={44} monogram={m.id} />
+                  <span className="text-xs font-medium">Variant {m.id}</span>
+                  <span className="flex flex-col gap-0.5 text-[11px] leading-tight text-muted-foreground">
+                    {m.order.map((c) => <span key={c} className="flex items-center justify-center gap-1"><span className="h-2 w-2 rounded-full" style={{ background: monogramColors[c] }} />{monogramColorNames[c]}</span>)}
+                  </span>
+                </Button>
+              ))}
+            </div>
+            <p className="mt-2 text-xs text-muted-foreground"><span className="tag-proposal mr-2">Design recommendation</span>Start with <b className="text-foreground">Variant 1</b> (Blue · Coral · Ink): calm, with a grounded ink base. <b className="text-foreground">Variant 3</b> (Coral · Blue · Ink) is the bolder alternative. Coral “va” is a fine default; Muted Blue “va” gives a quieter identity.</p>
           </div>
           <div className="flex gap-2 overflow-x-auto pb-2">
             {activePalettes.map((x) => (
@@ -155,8 +162,8 @@ function Studio() {
             {activePalettes.map((x) => (
               <div key={x.id} style={paletteVars(x) as CSSProperties} className="overflow-hidden rounded-xl border bg-card shadow-sm">
                 <div className="space-y-4 bg-b-canvas p-5">
-                  <Lockup variant="A2" accentVa={accentVa} divider={divider} accentMonogram={accentMonogram} placement={placement} vaColor={vaColor} size="sm" />
-                  <Lockup variant="A3" accentVa={accentVa} divider={divider} accentMonogram={accentMonogram} placement={placement} vaColor={vaColor} size="sm" />
+                  <Lockup variant="A2" accentVa={accentVa} divider={divider} monogram={monogram} vaColor={vaColor} size="sm" />
+                  <Lockup variant="A3" accentVa={accentVa} divider={divider} monogram={monogram} vaColor={vaColor} size="sm" />
                 </div>
                 <div className="flex h-10"><div className="flex-[3] bg-b-ink" /><div className="flex-[3] bg-b-primary" /><div className="flex-[2] bg-b-secondary" /><div className="flex-1 bg-b-accent" /><div className="flex-[2] bg-b-soft" /></div>
                 <div className="space-y-3 p-4">
@@ -181,10 +188,10 @@ function Studio() {
                   <div className="flex items-center justify-between border-b px-5 py-3 text-sm">
                     <span className="font-medium">{v} — {v === "A2" ? "heavier, balanced wordmark" : "thinner, contemporary wordmark"}</span>
                   </div>
-                  <div className="flex min-h-40 items-center justify-center bg-b-canvas p-8"><Lockup variant={v} accentVa={accentVa} divider={divider} accentMonogram={accentMonogram} placement={placement} vaColor={vaColor} size="lg" /></div>
+                  <div className="flex min-h-40 items-center justify-center bg-b-canvas p-8"><Lockup variant={v} accentVa={accentVa} divider={divider} monogram={monogram} vaColor={vaColor} size="lg" /></div>
                   <div className="grid grid-cols-2">
-                    <div className="flex items-center justify-center bg-b-soft p-5"><Lockup variant={v} accentVa={accentVa} divider={divider} accentMonogram={accentMonogram} placement={placement} vaColor={vaColor} size="sm" /></div>
-                    <div className="flex items-center justify-center bg-b-ink p-5"><div className="logo-reverse"><Lockup variant={v} accentVa={accentVa} divider={divider} accentMonogram={accentMonogram} placement={placement} vaColor={vaColor} size="sm" /></div></div>
+                    <div className="flex items-center justify-center bg-b-soft p-5"><Lockup variant={v} accentVa={accentVa} divider={divider} monogram={monogram} vaColor={vaColor} size="sm" /></div>
+                    <div className="flex items-center justify-center bg-b-ink p-5"><div className="logo-reverse"><Lockup variant={v} accentVa={accentVa} divider={divider} monogram={monogram} vaColor={vaColor} size="sm" /></div></div>
                   </div>
                 </div>
               ))}
@@ -206,7 +213,7 @@ function Studio() {
               </div>
               </div>
               <div className="overflow-hidden rounded-xl border shadow-lg">
-                <HomePreview variant={variant} accentVa={accentVa} divider={divider} accentMonogram={accentMonogram} placement={placement} palette={p} dark={dark} vaColor={vaColor} />
+                <HomePreview variant={variant} accentVa={accentVa} divider={divider} monogram={monogram} palette={p} dark={dark} vaColor={vaColor} />
               </div>
             </section>
           </div>
