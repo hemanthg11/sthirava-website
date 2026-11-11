@@ -1,5 +1,5 @@
 import { type CSSProperties } from "react";
-import { monogramLayers, type MonogramVariantId } from "@/lib/identity";
+import { monogramColors, monogramLayers, type MonogramVariantId } from "@/lib/identity";
 
 export type MonogramOptions = { monogram?: MonogramVariantId };
 
@@ -9,7 +9,7 @@ const rhombus = (y: number) => `M24 ${y} L41 ${y + 5} L24 ${y + 10} L7 ${y + 5} 
 
 /** Shared geometry for every logo and the enlarged homepage illustration. */
 export function StackLayers({ monogram = 1 }: MonogramOptions) {
-  const colors = monogramLayers(monogram, "var(--logo-main, var(--b-ink))");
+  const colors = monogramLayers(monogram, `var(--logo-main, ${monogramColors.ink})`);
   return <>
     {layerTops.map((y, i) => <path key={y} d={rhombus(y)} fill={colors[i]} data-layer={i} />)}
   </>;
