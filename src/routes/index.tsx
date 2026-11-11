@@ -135,7 +135,7 @@ function Studio() {
             <p className="mb-2 text-sm">Monogram variant</p>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
               {monogramVariants.map((m) => (
-                <Button variant="ghost" key={m.id} aria-pressed={monogram === m.id} onClick={() => setMonogram(m.id)} className={`flex h-auto flex-col items-center gap-2 whitespace-normal rounded-lg border bg-card p-3 text-center [&_svg]:size-11 ${monogram === m.id ? "ring-2 ring-primary" : "hover:border-foreground/30"}`}>
+                <Button variant="ghost" key={m.id} aria-pressed={monogram === m.id} onClick={() => setMonogram(m.id)} className={`flex h-auto flex-col items-center gap-2 whitespace-normal rounded-lg border bg-card p-3 text-center ${monogram === m.id ? "ring-2 ring-primary" : "hover:border-foreground/30"}`}>
                   <StackMark size={44} monogram={m.id} />
                   <span className="text-xs font-medium">Variant {m.id}</span>
                   <span className="flex flex-col gap-0.5 text-[11px] leading-tight text-muted-foreground">

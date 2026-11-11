@@ -18,7 +18,7 @@ export function StackLayers({ monogram = 1 }: MonogramOptions) {
 /** Direction mockup, not an exact reproduction of source assets. */
 export function StackMark({ size = 40, ...options }: { size?: number } & MonogramOptions) {
   return (
-    <svg width={size} height={size} viewBox="0 0 48 48" fill="none" aria-hidden>
+    <svg width={size} height={size} style={{ width: size, height: size }} viewBox="0 0 48 48" fill="none" aria-hidden>
       <StackLayers {...options} />
     </svg>
   );
