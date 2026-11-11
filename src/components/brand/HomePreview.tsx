@@ -1,13 +1,13 @@
 import { ArrowRight, ShieldCheck, Gauge, Database, Eye, Landmark } from "lucide-react";
 import { Lockup, StackLayers, type MonogramOptions } from "./Logo";
 import { type CSSProperties } from "react";
-import { previewVars } from "@/lib/identity";
+import { logoBacking, previewVars } from "@/lib/identity";
 import { type Palette } from "@/lib/palettes";
 
-function Motif(options: MonogramOptions) {
+function Motif({ dark, ...options }: MonogramOptions & { dark: boolean }) {
   return (
     <svg viewBox="0 0 320 260" className="w-full max-w-sm" aria-hidden>
-      <rect x="20" y="20" width="280" height="220" rx="6" fill="var(--pv-surface)" />
+      <rect x="20" y="20" width="280" height="220" rx="6" fill={dark ? logoBacking : "var(--pv-surface)"} />
       <g transform="translate(33 10) scale(5.3)"><StackLayers {...options} /></g>
       <line x1="40" y1="235" x2="280" y2="235" stroke="var(--b-accent)" strokeWidth="2" />
     </svg>
@@ -55,7 +55,7 @@ export function HomePreview({ variant, accentVa, divider, monogram = 1, palette,
   return (
     <div data-appearance={dark ? "dark" : "light"} style={previewVars(palette, dark) as CSSProperties} className="homepage-preview bg-pv-canvas font-body text-pv-text">
       <nav className="flex items-center justify-between gap-6 border-b border-pv-text/10 px-6 py-4 md:px-12">
-        <a href="#pv-top"><Lockup variant={variant} accentVa={accentVa} divider={divider} size="sm" monogram={monogram} vaColor={vaColor} /></a>
+        <a href="#pv-top"><Lockup variant={variant} accentVa={accentVa} divider={divider} size="sm" monogram={monogram} vaColor={vaColor} backing={dark} /></a>
         <div className="hidden gap-8 text-sm text-pv-text/75 lg:flex">
           {["Platform", "Use cases", "Methodology", "Resources"].map((l) => (
             <a key={l} href={`#pv-${l.toLowerCase().replace(" ", "")}`} className="hover:text-pv-text">{l}</a>
@@ -74,7 +74,7 @@ export function HomePreview({ variant, accentVa, divider, monogram = 1, palette,
             <a href="#pv-cta" className="rounded-md border border-pv-text/25 px-5 py-3 text-sm font-medium">Talk to our team</a>
           </div>
         </div>
-        <div className="flex justify-center"><Motif monogram={monogram} /></div>
+        <div className="flex justify-center"><Motif monogram={monogram} dark={dark} /></div>
       </section>
 
       <section className="grid border-y border-pv-text/10 bg-pv-surface md:grid-cols-3">
