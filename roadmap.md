@@ -3,4 +3,4 @@
 - [x] Separate logo wordmark and website typefaces: Saira, Blinker, Neo Tech, Panton.
 - [x] Font availability & fallback panel; honest fallback for Neo Tech and Panton.
 - [x] “va” accent color choice (Coral / Muted Blue).
-- [ ] Six monogram variants — blocked: waiting for the user's reference sheet.
+- [x] Six stacked-diamond monogram variants with selector and recommendation note.

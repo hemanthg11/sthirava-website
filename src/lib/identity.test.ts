@@ -1,28 +1,26 @@
 import { describe, expect, it } from "vitest";
-import { fontInfo, logoColors, logoWeights, previewVars, typefaceVars, typefaces, vaAccentChoices } from "./identity";
+import { fontInfo, logoColors, monogramColors, monogramLayers, monogramVariants, logoWeights, previewVars, typefaceVars, typefaces, vaAccentChoices } from "./identity";
 import { activePalettes, palettes } from "./palettes";
 
 describe("identity rules", () => {
-  it("never exceeds two logo colors across every palette, switch combination, placement and surface", () => {
-    for (const p of palettes) for (const main of [p.ink, "#F2F4F5"]) for (const accentVa of [false, true]) for (const accentMonogram of [false, true]) for (const placement of ["top", "bottom"] as const) {
-      const colors = logoColors(main, p.accent, accentVa, accentMonogram, placement);
-      expect(new Set(Object.values(colors)).size).toBeLessThanOrEqual(2);
-      expect(colors.middle).toBe(main);
-      expect(colors.wordmark).toBe(main);
-    }
+  it("maps the six monogram variants to the exact top-to-bottom colors", () => {
+    const B = "#4D89A5", C = "#F4623D", I = "#1B3442";
+    expect(monogramVariants.map((v) => monogramLayers(v.id))).toEqual([
+      [B, C, I], [B, I, C], [C, B, I], [C, I, B], [I, B, C], [I, C, B],
+    ]);
   });
-  it("shares the same accent for va and the chosen monogram element", () => {
-    for (const placement of ["top", "bottom"] as const) {
-      const colors = logoColors("#172B3A", "#E97811", true, true, placement);
-      expect(colors[placement]).toBe("#E97811");
-      expect(colors.va).toBe(colors[placement]);
-      expect(colors[placement === "top" ? "bottom" : "top"]).toBe("#172B3A");
-    }
+  it("uses the shortlisted palette colors for the monogram", () => {
+    const p = activePalettes[0]!;
+    expect(monogramColors).toEqual({ blue: p.primary, coral: p.accent, ink: p.ink });
   });
-  it("removes monogram accents independently of va", () => {
-    const colors = logoColors("#172B3A", "#E97811", true, false, "bottom");
-    expect([colors.top, colors.middle, colors.bottom]).toEqual(["#172B3A", "#172B3A", "#172B3A"]);
-    expect(colors.va).toBe("#E97811");
+  it("swaps only the Harbour Ink layer on reversed surfaces", () => {
+    expect(monogramLayers(5, "#F2F4F5")).toEqual(["#F2F4F5", "#4D89A5", "#F4623D"]);
+  });
+  it("keeps the wordmark Harbour Ink and applies the accent only to va", () => {
+    for (const accent of vaAccentChoices.map((c) => c.hex)) {
+      expect(logoColors("#1B3442", accent, true)).toEqual({ wordmark: "#1B3442", va: accent, divider: "#1B3442" });
+      expect(logoColors("#1B3442", accent, false).va).toBe("#1B3442");
+    }
   });
   it("offers exactly Saira, Blinker, Neo Tech and Panton", () => {
     expect(typefaces).toEqual(["Saira", "Blinker", "Neo Tech", "Panton"]);
