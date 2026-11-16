@@ -9,50 +9,50 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
+import { Route as BrandStudioRouteImport } from './routes/brand-studio'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const BrandStudioRoute = BrandStudioRouteImport.update({
+  id: '/brand-studio',
+  path: '/brand-studio',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
+  '/brand-studio': typeof BrandStudioRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
+  '/brand-studio': typeof BrandStudioRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
+  '/brand-studio': typeof BrandStudioRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/brand-studio'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/brand-studio'
+  id: '__root__' | '/brand-studio'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
+  BrandStudioRoute: typeof BrandStudioRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/brand-studio': {
+      id: '/brand-studio'
+      path: '/brand-studio'
+      fullPath: '/brand-studio'
+      preLoaderRoute: typeof BrandStudioRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
+  BrandStudioRoute: BrandStudioRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
