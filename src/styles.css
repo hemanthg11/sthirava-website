@@ -40,6 +40,10 @@
   --color-pv-link: var(--pv-link);
   --color-pv-on-brand: var(--pv-on-brand);
   --color-pv-on-cta: var(--pv-on-cta);
+  --color-ink: var(--site-ink);
+  --color-mist: var(--site-mist);
+  --color-coral: var(--site-coral);
+  --color-mblue: var(--site-blue);
   --color-b-primary: var(--b-primary);
   --color-b-secondary: var(--b-secondary);
   --color-b-accent: var(--b-accent);
@@ -92,6 +96,11 @@
 }
 
 :root {
+  /* Sthirava brand: Muted Blue #4D89A5, Coral #F4623D, Harbour Ink #1B3442, Blue Mist #EEF3F6, White */
+  --site-blue: #4D89A5;
+  --site-coral: #F4623D;
+  --site-ink: #1B3442;
+  --site-mist: #EEF3F6;
   --preview-dark-canvas: oklch(0.16 0.005 240);
   --preview-dark-surface: oklch(0.21 0.005 240);
   --preview-dark-band: oklch(0.12 0.005 240);
@@ -213,3 +222,14 @@
     color: var(--color-foreground);
   }
 }
+
+@utility site-gutter {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 76rem;
+  padding-inline: 1.25rem;
+  @media (min-width: 768px) { padding-inline: 2rem; }
+}
+.site-root { font-family: "Saira", Arial, Helvetica, sans-serif; color: var(--site-ink); }
+.site-root :focus-visible { outline: 2px solid var(--site-blue); outline-offset: 2px; }
+.site-root input, .site-root select, .site-root textarea, .site-root button { font-family: inherit; }

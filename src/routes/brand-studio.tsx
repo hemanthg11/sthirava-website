@@ -8,7 +8,7 @@ import { typefaces, fontInfo, fileRequiredNote, typefaceVars, vaAccentChoices, m
 import { Button } from "@/components/ui/button";
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select";
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/brand-studio")({
   head: () => ({
     meta: [
       { title: "sthirava — Brand Palette Studio" },
@@ -16,6 +16,7 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "sthirava — Brand Palette Studio" },
       { property: "og:description", content: "Compare color systems across the same identity and homepage." },
       { property: "og:type", content: "website" },
+      { name: "robots", content: "noindex, nofollow" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
