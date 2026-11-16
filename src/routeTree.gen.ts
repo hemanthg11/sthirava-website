@@ -12,8 +12,10 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as SiteRouteImport } from './routes/_site'
 import { Route as BrandStudioRouteImport } from './routes/brand-studio'
 import { Route as SiteIndexRouteImport } from './routes/_site.index'
+import { Route as SiteBookAWalkthroughRouteImport } from './routes/_site.book-a-walkthrough'
 import { Route as SiteMethodologyRouteImport } from './routes/_site.methodology'
 import { Route as SitePlatformRouteImport } from './routes/_site.platform'
+import { Route as SiteResourcesRouteImport } from './routes/_site.resources'
 import { Route as SiteUseCasesRouteImport } from './routes/_site.use-cases'
 
 const SiteRoute = SiteRouteImport.update({
@@ -30,6 +32,11 @@ const SiteIndexRoute = SiteIndexRouteImport.update({
   path: '/',
   getParentRoute: () => SiteRoute,
 } as any)
+const SiteBookAWalkthroughRoute = SiteBookAWalkthroughRouteImport.update({
+  id: '/book-a-walkthrough',
+  path: '/book-a-walkthrough',
+  getParentRoute: () => SiteRoute,
+} as any)
 const SiteMethodologyRoute = SiteMethodologyRouteImport.update({
   id: '/methodology',
   path: '/methodology',
@@ -38,6 +45,11 @@ const SiteMethodologyRoute = SiteMethodologyRouteImport.update({
 const SitePlatformRoute = SitePlatformRouteImport.update({
   id: '/platform',
   path: '/platform',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteResourcesRoute = SiteResourcesRouteImport.update({
+  id: '/resources',
+  path: '/resources',
   getParentRoute: () => SiteRoute,
 } as any)
 const SiteUseCasesRoute = SiteUseCasesRouteImport.update({
@@ -49,14 +61,18 @@ const SiteUseCasesRoute = SiteUseCasesRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof SiteIndexRoute
   '/brand-studio': typeof BrandStudioRoute
+  '/book-a-walkthrough': typeof SiteBookAWalkthroughRoute
   '/methodology': typeof SiteMethodologyRoute
   '/platform': typeof SitePlatformRoute
+  '/resources': typeof SiteResourcesRoute
   '/use-cases': typeof SiteUseCasesRoute
 }
 export interface FileRoutesByTo {
   '/brand-studio': typeof BrandStudioRoute
+  '/book-a-walkthrough': typeof SiteBookAWalkthroughRoute
   '/methodology': typeof SiteMethodologyRoute
   '/platform': typeof SitePlatformRoute
+  '/resources': typeof SiteResourcesRoute
   '/use-cases': typeof SiteUseCasesRoute
   '/': typeof SiteIndexRoute
 }
@@ -64,22 +80,40 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_site': typeof SiteRouteWithChildren
   '/brand-studio': typeof BrandStudioRoute
+  '/_site/book-a-walkthrough': typeof SiteBookAWalkthroughRoute
   '/_site/methodology': typeof SiteMethodologyRoute
   '/_site/platform': typeof SitePlatformRoute
+  '/_site/resources': typeof SiteResourcesRoute
   '/_site/use-cases': typeof SiteUseCasesRoute
   '/_site/': typeof SiteIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/brand-studio' | '/methodology' | '/platform' | '/use-cases'
+  fullPaths:
+    | '/'
+    | '/brand-studio'
+    | '/book-a-walkthrough'
+    | '/methodology'
+    | '/platform'
+    | '/resources'
+    | '/use-cases'
   fileRoutesByTo: FileRoutesByTo
-  to: '/brand-studio' | '/methodology' | '/platform' | '/use-cases' | '/'
+  to:
+    | '/brand-studio'
+    | '/book-a-walkthrough'
+    | '/methodology'
+    | '/platform'
+    | '/resources'
+    | '/use-cases'
+    | '/'
   id:
     | '__root__'
     | '/_site'
     | '/brand-studio'
+    | '/_site/book-a-walkthrough'
     | '/_site/methodology'
     | '/_site/platform'
+    | '/_site/resources'
     | '/_site/use-cases'
     | '/_site/'
   fileRoutesById: FileRoutesById
@@ -112,6 +146,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteIndexRouteImport
       parentRoute: typeof SiteRoute
     }
+    '/_site/book-a-walkthrough': {
+      id: '/_site/book-a-walkthrough'
+      path: '/book-a-walkthrough'
+      fullPath: '/book-a-walkthrough'
+      preLoaderRoute: typeof SiteBookAWalkthroughRouteImport
+      parentRoute: typeof SiteRoute
+    }
     '/_site/methodology': {
       id: '/_site/methodology'
       path: '/methodology'
@@ -126,6 +167,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitePlatformRouteImport
       parentRoute: typeof SiteRoute
     }
+    '/_site/resources': {
+      id: '/_site/resources'
+      path: '/resources'
+      fullPath: '/resources'
+      preLoaderRoute: typeof SiteResourcesRouteImport
+      parentRoute: typeof SiteRoute
+    }
     '/_site/use-cases': {
       id: '/_site/use-cases'
       path: '/use-cases'
@@ -137,15 +185,19 @@ declare module '@tanstack/react-router' {
 }
 
 interface SiteRouteChildren {
+  SiteBookAWalkthroughRoute: typeof SiteBookAWalkthroughRoute
   SiteMethodologyRoute: typeof SiteMethodologyRoute
   SitePlatformRoute: typeof SitePlatformRoute
+  SiteResourcesRoute: typeof SiteResourcesRoute
   SiteUseCasesRoute: typeof SiteUseCasesRoute
   SiteIndexRoute: typeof SiteIndexRoute
 }
 
 const SiteRouteChildren: SiteRouteChildren = {
+  SiteBookAWalkthroughRoute: SiteBookAWalkthroughRoute,
   SiteMethodologyRoute: SiteMethodologyRoute,
   SitePlatformRoute: SitePlatformRoute,
+  SiteResourcesRoute: SiteResourcesRoute,
   SiteUseCasesRoute: SiteUseCasesRoute,
   SiteIndexRoute: SiteIndexRoute,
 }
