@@ -81,13 +81,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "sthirava — Brand Palette Studio" },
-      { name: "description", content: "Compare color systems across the same identity and homepage." },
-      { property: "og:title", content: "sthirava — Brand Palette Studio" },
-      { property: "og:description", content: "Compare color systems across the same identity and homepage." },
+      { title: "Sthirava — AI Trust & Assurance" },
+      { name: "description", content: "Evidence-based assurance for AI systems, from early pilots to production." },
+      { property: "og:title", content: "Sthirava — AI Trust & Assurance" },
+      { property: "og:description", content: "Evidence-based assurance for AI systems, from early pilots to production." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
@@ -99,7 +98,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Blinker:wght@300;400;600;700&family=Montserrat:wght@300;400;500;600&family=Saira:wght@300;400;500;600&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Blinker:wght@300;400;600;700&family=Montserrat:wght@300;400;500;600&family=Saira:wght@300;400;500;600;700&display=swap",
       },
     ],
   }),
