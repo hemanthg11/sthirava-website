@@ -11,6 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SiteRouteImport } from './routes/_site'
 import { Route as BrandStudioRouteImport } from './routes/brand-studio'
+import { Route as SiteIndexRouteImport } from './routes/_site.index'
+import { Route as SitePlatformRouteImport } from './routes/_site.platform'
 
 const SiteRoute = SiteRouteImport.update({
   id: '/_site',
@@ -21,30 +23,44 @@ const BrandStudioRoute = BrandStudioRouteImport.update({
   path: '/brand-studio',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SiteIndexRoute = SiteIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SitePlatformRoute = SitePlatformRouteImport.update({
+  id: '/platform',
+  path: '/platform',
+  getParentRoute: () => SiteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof SiteRoute
+  '/': typeof SiteIndexRoute
   '/brand-studio': typeof BrandStudioRoute
+  '/platform': typeof SitePlatformRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof SiteRoute
   '/brand-studio': typeof BrandStudioRoute
+  '/platform': typeof SitePlatformRoute
+  '/': typeof SiteIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/_site': typeof SiteRoute
+  '/_site': typeof SiteRouteWithChildren
   '/brand-studio': typeof BrandStudioRoute
+  '/_site/platform': typeof SitePlatformRoute
+  '/_site/': typeof SiteIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/brand-studio'
+  fullPaths: '/' | '/brand-studio' | '/platform'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/brand-studio'
-  id: '__root__' | '/_site' | '/brand-studio'
+  to: '/brand-studio' | '/platform' | '/'
+  id: '__root__' | '/_site' | '/brand-studio' | '/_site/platform' | '/_site/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  SiteRoute: typeof SiteRoute
+  SiteRoute: typeof SiteRouteWithChildren
   BrandStudioRoute: typeof BrandStudioRoute
 }
 
@@ -64,11 +80,37 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BrandStudioRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_site/': {
+      id: '/_site/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof SiteIndexRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/platform': {
+      id: '/_site/platform'
+      path: '/platform'
+      fullPath: '/platform'
+      preLoaderRoute: typeof SitePlatformRouteImport
+      parentRoute: typeof SiteRoute
+    }
   }
 }
 
+interface SiteRouteChildren {
+  SitePlatformRoute: typeof SitePlatformRoute
+  SiteIndexRoute: typeof SiteIndexRoute
+}
+
+const SiteRouteChildren: SiteRouteChildren = {
+  SitePlatformRoute: SitePlatformRoute,
+  SiteIndexRoute: SiteIndexRoute,
+}
+
+const SiteRouteWithChildren = SiteRoute._addFileChildren(SiteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
-  SiteRoute: SiteRoute,
+  SiteRoute: SiteRouteWithChildren,
   BrandStudioRoute: BrandStudioRoute,
 }
 export const routeTree = rootRouteImport
