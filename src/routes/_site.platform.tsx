@@ -34,7 +34,7 @@ function Platform() {
                 <p className="mt-2 text-sm text-ink/70">{p.short}</p>
               </div>
               <ul className="grid gap-3 sm:grid-cols-2">
-                {details[p.id].map((d) => (
+                {(details[p.id] ?? []).map((d) => (
                   <li key={d} className="flex gap-3 text-ink/85">
                     <span className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-coral" aria-hidden="true" />
                     {d}
