@@ -1,4 +1,9 @@
 # Requested refinements
+- [ ] Verify all six marketing routes, mobile navigation and demo form.
+- [ ] Diagnose the reported test failures and run checks.
+- [ ] Create the monogram favicon and 1200×630 sharing image.
+- [ ] Wire official header/footer logos if accessible.
+- [ ] Update README and project notes; do not publish.
 - [x] Only the Muted blue · Coral scheme active in the studio.
 - [x] Separate logo wordmark and website typefaces: Saira, Blinker, Neo Tech, Panton.
 - [x] Font availability & fallback panel; honest fallback for Neo Tech and Panton.
