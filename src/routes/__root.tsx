@@ -82,9 +82,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Sthirava — AI Trust & Assurance" },
-      { name: "description", content: "Evidence-based assurance for AI systems, from early pilots to production." },
+      {
+        name: "description",
+        content: "Evidence-based assurance for AI systems, from early pilots to production.",
+      },
       { property: "og:title", content: "Sthirava — AI Trust & Assurance" },
-      { property: "og:description", content: "Evidence-based assurance for AI systems, from early pilots to production." },
+      {
+        property: "og:description",
+        content: "Evidence-based assurance for AI systems, from early pilots to production.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -93,7 +99,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {

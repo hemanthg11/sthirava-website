@@ -31,7 +31,8 @@ export const fontInfo: Record<Typeface, FontInfo> = {
     loaded: true,
     displayed: "Blinker",
     stack: `"Blinker", Roboto, Arial, Helvetica, sans-serif`,
-    licence: "Google Fonts, SIL Open Font License 1.1, 8 weights. Commercial use is fine subject to the OFL terms, including its embedding and redistribution conditions.",
+    licence:
+      "Google Fonts, SIL Open Font License 1.1, 8 weights. Commercial use is fine subject to the OFL terms, including its embedding and redistribution conditions.",
     backup: "Roboto, then Arial / Helvetica / sans-serif.",
   },
   "Neo Tech": {
@@ -39,7 +40,8 @@ export const fontInfo: Record<Typeface, FontInfo> = {
     loaded: false,
     displayed: "Saira",
     stack: `"Saira", Arial, Helvetica, sans-serif`,
-    licence: "Monotype family designed by Sebastian Lester. Commercial: six weights plus italics per the Monotype/MyFonts listing. Needs the appropriate desktop, web or app licence for each use; not a Google Fonts or free webfont.",
+    licence:
+      "Monotype family designed by Sebastian Lester. Commercial: six weights plus italics per the Monotype/MyFonts listing. Needs the appropriate desktop, web or app licence for each use; not a Google Fonts or free webfont.",
     backup: "Saira, then Arial / Helvetica / sans-serif.",
   },
   Panton: {
@@ -47,7 +49,8 @@ export const fontInfo: Record<Typeface, FontInfo> = {
     loaded: false,
     displayed: "Montserrat",
     stack: `"Montserrat", Arial, Helvetica, sans-serif`,
-    licence: "Fontfabric family with numerous weights and styles; desktop, web and app licences are separate. A free trial/specimen exists, but confirm Fontfabric's licence agreement and obtain the relevant commercial web/desktop licence before public brand or site use.",
+    licence:
+      "Fontfabric family with numerous weights and styles; desktop, web and app licences are separate. A free trial/specimen exists, but confirm Fontfabric's licence agreement and obtain the relevant commercial web/desktop licence before public brand or site use.",
     backup: "Montserrat, or Arial / Helvetica / sans-serif.",
   },
 };
@@ -73,7 +76,11 @@ export function previewVars(p: Palette, dark: boolean): Record<string, string> {
     "--pv-text": dark ? "var(--preview-light-text)" : p.ink,
     "--pv-band": dark ? "var(--preview-dark-band)" : p.ink,
     "--pv-on-band": "var(--preview-light-text)",
-    "--pv-link": dark ? "var(--preview-light-text)" : contrast(p.primary, p.canvas) >= 4.5 ? p.primary : p.ink,
+    "--pv-link": dark
+      ? "var(--preview-light-text)"
+      : contrast(p.primary, p.canvas) >= 4.5
+        ? p.primary
+        : p.ink,
     "--pv-on-brand": contrast(p.primary, "#FFFFFF") >= 4.5 ? "var(--preview-light-text)" : p.ink,
     "--pv-on-cta": "var(--preview-light-text)",
   };
@@ -82,7 +89,11 @@ export function previewVars(p: Palette, dark: boolean): Record<string, string> {
 /** Monogram layer colors, fixed to the shortlisted scheme. */
 export const monogramColors = { blue: "#4D89A5", coral: "#F4623D", ink: "#1B3442" } as const;
 export type MonogramColor = keyof typeof monogramColors;
-export const monogramColorNames: Record<MonogramColor, string> = { blue: "Muted Blue", coral: "Coral", ink: "Harbour Ink" };
+export const monogramColorNames: Record<MonogramColor, string> = {
+  blue: "Muted Blue",
+  coral: "Coral",
+  ink: "Harbour Ink",
+};
 
 /** The six reference variants, colors listed top to bottom. */
 export const monogramVariants = [
@@ -92,7 +103,10 @@ export const monogramVariants = [
   { id: 4, order: ["coral", "ink", "blue"] },
   { id: 5, order: ["ink", "blue", "coral"] },
   { id: 6, order: ["ink", "coral", "blue"] },
-] as const satisfies readonly { id: number; order: readonly [MonogramColor, MonogramColor, MonogramColor] }[];
+] as const satisfies readonly {
+  id: number;
+  order: readonly [MonogramColor, MonogramColor, MonogramColor];
+}[];
 export type MonogramVariantId = (typeof monogramVariants)[number]["id"];
 
 /** Top-to-bottom layer paint. Never recolored on any surface; dark surfaces get `logoBacking` instead. */

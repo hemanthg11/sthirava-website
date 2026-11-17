@@ -10,15 +10,26 @@ const rhombus = (y: number) => `M24 ${y} L41 ${y + 5} L24 ${y + 10} L7 ${y + 5} 
 /** Shared geometry for every logo and the enlarged homepage illustration. */
 export function StackLayers({ monogram = 1 }: MonogramOptions) {
   const colors = monogramLayers(monogram);
-  return <>
-    {layerTops.map((y, i) => <path key={y} d={rhombus(y)} fill={colors[i]} data-layer={i} />)}
-  </>;
+  return (
+    <>
+      {layerTops.map((y, i) => (
+        <path key={y} d={rhombus(y)} fill={colors[i]} data-layer={i} />
+      ))}
+    </>
+  );
 }
 
 /** Direction mockup, not an exact reproduction of source assets. */
 export function StackMark({ size = 40, ...options }: { size?: number } & MonogramOptions) {
   return (
-    <svg width={size} height={size} style={{ width: size, height: size }} viewBox="0 0 48 48" fill="none" aria-hidden>
+    <svg
+      width={size}
+      height={size}
+      style={{ width: size, height: size }}
+      viewBox="0 0 48 48"
+      fill="none"
+      aria-hidden
+    >
       <StackLayers {...options} />
     </svg>
   );
@@ -47,10 +58,17 @@ export function Lockup({
   return (
     <div
       className={`logo-lockup flex max-w-full items-center gap-3${backing ? " rounded-md px-3 py-2" : ""}`}
-      style={{ ...(vaColor ? { "--logo-accent": vaColor } : {}), ...(backing ? { background: logoBacking } : {}) } as CSSProperties}
+      style={
+        {
+          ...(vaColor ? { "--logo-accent": vaColor } : {}),
+          ...(backing ? { background: logoBacking } : {}),
+        } as CSSProperties
+      }
     >
       <StackMark size={mark} monogram={monogram} />
-      {divider && <span className="logo-divider h-[0.9em] w-px shrink-0" style={{ fontSize: mark }} />}
+      {divider && (
+        <span className="logo-divider h-[0.9em] w-px shrink-0" style={{ fontSize: mark }} />
+      )}
       <span className={`${variant === "A2" ? "wordmark-a2" : "wordmark-a3"} ${text} leading-none`}>
         sthira<span className={accentVa ? "logo-accent" : ""}>va</span>
       </span>

@@ -1,4 +1,10 @@
-export type Swatch = { role: string; name: string; hex: string; added?: boolean; optional?: boolean };
+export type Swatch = {
+  role: string;
+  name: string;
+  hex: string;
+  added?: boolean;
+  optional?: boolean;
+};
 
 export type Palette = {
   id: string;
@@ -28,7 +34,12 @@ export const palettes: Palette[] = [
       { role: "Accent", name: "Orange", hex: "#E97811" },
       { role: "Canvas (UI role)", name: "White", hex: "#FFFFFF", added: true },
     ],
-    primary: "#0D7F8F", secondary: "#0D7F8F", accent: "#E97811", ink: "#172B3A", soft: "#ECF3F4", canvas: "#FFFFFF",
+    primary: "#0D7F8F",
+    secondary: "#0D7F8F",
+    accent: "#E97811",
+    ink: "#172B3A",
+    soft: "#ECF3F4",
+    canvas: "#FFFFFF",
   },
   {
     id: "blue-grey",
@@ -40,9 +51,20 @@ export const palettes: Palette[] = [
       { role: "Secondary", name: "Light blue", hex: "#6A8DB8" },
       { role: "Secondary", name: "Platinum grey", hex: "#E5E4E2" },
       { role: "Canvas (UI role)", name: "Cool white", hex: "#F7F8FA", added: true },
-      { role: "Accent (optional)", name: "Shared orange", hex: "#E97811", added: true, optional: true },
+      {
+        role: "Accent (optional)",
+        name: "Shared orange",
+        hex: "#E97811",
+        added: true,
+        optional: true,
+      },
     ],
-    primary: "#1E4D7F", secondary: "#6A8DB8", accent: "#6A8DB8", ink: "#1E4D7F", soft: "#E5E4E2", canvas: "#F7F8FA",
+    primary: "#1E4D7F",
+    secondary: "#6A8DB8",
+    accent: "#6A8DB8",
+    ink: "#1E4D7F",
+    soft: "#E5E4E2",
+    canvas: "#F7F8FA",
   },
   {
     id: "blue-sand",
@@ -55,7 +77,12 @@ export const palettes: Palette[] = [
       { role: "Secondary / Accent", name: "Sand", hex: "#E4C99A" },
       { role: "Canvas (UI role)", name: "Warm white", hex: "#FBFAF7", added: true },
     ],
-    primary: "#1E4D7F", secondary: "#6A8DB8", accent: "#E4C99A", ink: "#1E4D7F", soft: "#E4C99A", canvas: "#FBFAF7",
+    primary: "#1E4D7F",
+    secondary: "#6A8DB8",
+    accent: "#E4C99A",
+    ink: "#1E4D7F",
+    soft: "#E4C99A",
+    canvas: "#FBFAF7",
   },
   {
     id: "blue-stone",
@@ -68,7 +95,12 @@ export const palettes: Palette[] = [
       { role: "Secondary / Accent", name: "Stone", hex: "#D9D6C9" },
       { role: "Canvas (UI role)", name: "Warm white", hex: "#FBFAF7", added: true },
     ],
-    primary: "#1E4D7F", secondary: "#6A8DB8", accent: "#D9D6C9", ink: "#1E4D7F", soft: "#D9D6C9", canvas: "#FBFAF7",
+    primary: "#1E4D7F",
+    secondary: "#6A8DB8",
+    accent: "#D9D6C9",
+    ink: "#1E4D7F",
+    soft: "#D9D6C9",
+    canvas: "#FBFAF7",
   },
   {
     id: "blue-sage-stone",
@@ -81,7 +113,12 @@ export const palettes: Palette[] = [
       { role: "Secondary", name: "Stone", hex: "#D9D6C9" },
       { role: "Canvas (UI role)", name: "Warm white", hex: "#FBFAF7", added: true },
     ],
-    primary: "#1E4D7F", secondary: "#8AA37E", accent: "#8AA37E", ink: "#1E4D7F", soft: "#D9D6C9", canvas: "#FBFAF7",
+    primary: "#1E4D7F",
+    secondary: "#8AA37E",
+    accent: "#8AA37E",
+    ink: "#1E4D7F",
+    soft: "#D9D6C9",
+    canvas: "#FBFAF7",
   },
   {
     id: "teal-redorange",
@@ -95,7 +132,12 @@ export const palettes: Palette[] = [
       { role: "Surface (UI role)", name: "Teal mist", hex: "#EEF4F6", added: true },
       { role: "Canvas (UI role)", name: "White", hex: "#FFFFFF", added: true },
     ],
-    primary: "#0F7192", secondary: "#0F7192", accent: "#E93211", ink: "#12303B", soft: "#EEF4F6", canvas: "#FFFFFF",
+    primary: "#0F7192",
+    secondary: "#0F7192",
+    accent: "#E93211",
+    ink: "#12303B",
+    soft: "#EEF4F6",
+    canvas: "#FFFFFF",
   },
   {
     id: "mutedblue-coral",
@@ -109,7 +151,12 @@ export const palettes: Palette[] = [
       { role: "Surface (UI role)", name: "Blue mist", hex: "#EEF3F6", added: true },
       { role: "Canvas (UI role)", name: "White", hex: "#FFFFFF", added: true },
     ],
-    primary: "#4D89A5", secondary: "#4D89A5", accent: "#F4623D", ink: "#1B3442", soft: "#EEF3F6", canvas: "#FFFFFF",
+    primary: "#4D89A5",
+    secondary: "#4D89A5",
+    accent: "#F4623D",
+    ink: "#1B3442",
+    soft: "#EEF3F6",
+    canvas: "#FFFFFF",
   },
   {
     id: "petrol-copper",
@@ -124,7 +171,12 @@ export const palettes: Palette[] = [
       { role: "Ink", name: "Petrol ink", hex: "#13262B" },
       { role: "Canvas", name: "Ivory white", hex: "#FBF9F5" },
     ],
-    primary: "#1F5A63", secondary: "#7FA39A", accent: "#A8643A", ink: "#13262B", soft: "#F3EEE4", canvas: "#FBF9F5",
+    primary: "#1F5A63",
+    secondary: "#7FA39A",
+    accent: "#A8643A",
+    ink: "#13262B",
+    soft: "#F3EEE4",
+    canvas: "#FBF9F5",
   },
 ];
 
@@ -143,14 +195,16 @@ function lum(hex: string) {
   return 0.2126 * c[0]! + 0.7152 * c[1]! + 0.0722 * c[2]!;
 }
 export function contrast(a: string, b: string) {
-  const la = lum(a), lb = lum(b);
+  const la = lum(a),
+    lb = lum(b);
   return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
 }
 
 /** CSS variables applied to a preview scope. Ensures accessible CTA and accent text. */
 export function paletteVars(p: Palette): Record<string, string> {
   const cta = contrast(p.primary, "#FFFFFF") >= 4.5 ? p.primary : p.ink;
-  const vaColor = [p.accent, p.secondary, p.primary].find((c) => contrast(c, p.canvas) >= 3) ?? p.primary;
+  const vaColor =
+    [p.accent, p.secondary, p.primary].find((c) => contrast(c, p.canvas) >= 3) ?? p.primary;
   const link = contrast(p.primary, p.canvas) >= 4.5 ? p.primary : p.ink;
   return {
     "--b-primary": p.primary,

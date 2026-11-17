@@ -32,3 +32,6 @@ use the editor.
 - Keep logo paint decisions (monogram variant layer colors, wordmark/va paint) in `src/lib/identity.ts` and share `StackLayers` between all lockups and the homepage illustration so geometry and variant colors cannot diverge.
 - Scope homepage appearance roles separately from immutable palette roles; resolve logo wordmark and website text through separate typeface variables from `fontInfo` so neither selector affects the other and unlicensed fonts render only their declared fallback.
 - Keep every palette in `palettes.ts`; the studio offers only `activePalettes` so hidden schemes stay recoverable.
+- Keep marketing routes under the shared `_site` layout and the internal studio at unlinked, noindex `/brand-studio` so customer navigation stays separate.
+- Render official marketing logos as uncropped images through `logo-assets.ts`; keep pending asset paths rather than inventing substitute artwork.
+- Put the shared sharing image in marketing leaf metadata, never root metadata, so the internal studio does not inherit it.
